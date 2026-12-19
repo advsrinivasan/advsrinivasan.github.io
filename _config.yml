@@ -16,7 +16,7 @@ description: >
 url: "https://advsrinivasan.github.io"
 baseurl: ""
 
-profile_image: prof_pic.jpg   # in assets/img/; cropped to a circle
+profile_image: favimage.jpg   # in assets/img/; cropped to a circle
 
 # What search engines read about you (used in the hidden "Person" data in every page)
 seo:
