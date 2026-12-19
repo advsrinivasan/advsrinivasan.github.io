@@ -1,0 +1,58 @@
+# Rows of the exam table on the scioly page. Newest first reads best.
+#   season:      e.g. 2027
+#   date:        e.g. 2/22/2027
+#   competition: tournament name
+#   event:       event or subject
+#   link:        URL to the exam folder (shows as "Exam Folder"); leave empty if none
+#   status:      shown when there's no link, e.g. Not Releasable, TBA, No Exam
+# Anything left empty shows as a dash.
+
+exams:
+  - season: "2026"
+    date: "5/23/2026"
+    competition: "Nationals"
+    event: "Rocks & Minerals C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "4/18/2026"
+    competition: "Ohio States"
+    event: "Rocks & Minerals B/C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "4/4/2026"
+    competition: "Northern California States"
+    event: "Rocks & Minerals B/C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "3/21/2026"
+    competition: "New York States"
+    event: "Rocks & Minerals B/C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "3/1/2026"
+    competition: "Ohio Core Regional"
+    event: "Rocks & Minerals C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "2/14/2026"
+    competition: "OC Regionals"
+    event: "Remote Sensing C"
+    link: ""
+    status: "Not Releasable"
+  - season: "2026"
+    date: "2/7/2026"
+    competition: "Solon Invitational"
+    event: "Rocks & Minerals C"
+    link: "https://drive.google.com/drive/folders/1XRXhK1XOVycKduoFvBSocFHllv9cwJJf?usp=sharing"
+    status: ""
+  - season: "2026"
+    date: "1/31/2026"
+    competition: "Golden Gate Invitational"
+    event: "Rocks & Minerals C"
+    link: "https://drive.google.com/drive/folders/1ZLCocwHipi_FH5q7mK2G-kZM8BZ73Dd7?usp=drive_link"
+    status: ""

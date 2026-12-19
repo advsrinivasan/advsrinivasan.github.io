@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- assign full_name = site.first_name -%}
+{%- if site.last_name != "" -%}{%- assign full_name = site.first_name | append: " " | append: site.last_name -%}{%- endif -%}
+<article class="post">
+  <h1>{{ page.title }}</h1>
+  <p class="byline">By {{ full_name }}, {{ page.date | date: "%B %-d, %Y" }}</p>
+  {{ content }}
+</article>
+<a class="back-home" href="{{ '/' | relative_url }}">Back home</a>

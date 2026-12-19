@@ -1,0 +1,51 @@
+---
+layout: default
+title: home
+permalink: /
+---
+{%- assign s = site.data.socials -%}
+<div class="stack">
+
+  <section id="about" class="hero">
+    <div class="hero-text">
+      <h1 class="hero-title"><span class="hi" tabindex="0">Hi,</span> I'm {{ site.first_name }}</h1>
+
+      <p>I'm a sophomore at <a href="https://uci.edu/" rel="noreferrer noopener" target="_blank">UC Irvine</a> studying Physics and Materials Science Engineering, originally from Fremont, CA. Lately, I've been spending a lot of time researching semiconductor nanocrystals, thin films, and RL environments.</p>
+
+      <p>I do research in the <a href="https://mattlawgroup.org/" rel="noreferrer noopener" target="_blank">Law Group</a>, where I synthesize nanocrystals for use in thin films. On the side, I'm building RL environments for post-training models on semiconductor physics.</p>
+
+      <p>Besides that, I help write and edit questions for a number of STEM education programs, such as <a href="https://www.soinc.org/" rel="noreferrer noopener" target="_blank">Science Olympiad</a>, the <a href="https://www.useso.org/" rel="noreferrer noopener" target="_blank">US Earth Science Olympiad</a>, Science Bowl, and Ocean Science Bowl. In an effort to relive my glory days, I founded and now captain the UCI Quizbowl Club.</p>
+    </div>
+
+    <img class="hero-photo" src="{{ site.profile_image | prepend: '/assets/img/' | relative_url }}" alt="Photo of {{ site.first_name }} {{ site.last_name }}" width="600" height="800">
+  </section>
+
+  <section id="thoughts" class="thoughts">
+    <h2 class="section-title">Thoughts</h2>
+    {%- if site.posts.size > 0 %}
+    {%- for post in site.posts %}
+    <a class="thought" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {%- endfor %}
+    {%- else %}
+    <p>Five more minutes, Mom (I'll add some things when I have time)</p>
+    {%- endif %}
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Wanna get in touch?</h2>
+    <p>I'm always happy to talk about literally anything.</p>
+    <div class="contact-lines">
+      {%- if s.email and s.email != "" %}
+      {%- comment %} email is written backwards here and rebuilt by main.js, so scrapers don't pick it up {% endcomment %}
+      <div class="contact-line">{% include icons/email.svg %}<a href="#contact" data-e="{{ s.email | split: '' | reverse | join: '' }}" data-show>Email me</a></div>
+      {%- endif %}
+      {%- if s.linkedin_username and s.linkedin_username != "" %}
+      <div class="contact-line">{% include icons/linkedin.svg %}<a href="https://www.linkedin.com/in/{{ s.linkedin_username }}" rel="noreferrer noopener" target="_blank">linkedin.com/in/{{ s.linkedin_username }}</a></div>
+      {%- endif %}
+      {%- if s.location and s.location != "" %}
+      <div class="contact-line">{% include icons/pin.svg %}<span>{{ s.location }}</span></div>
+      {%- endif %}
+    </div>
+  </section>
+
+</div>

@@ -1,0 +1,74 @@
+# -----------------------------------------------------------------------------
+#  Site settings. Your bio is in _pages/home.html, Thoughts are posts in
+#  _posts/, and the scioly cards are in _data/scioly.yml. See README.md.
+# -----------------------------------------------------------------------------
+
+first_name: Advai
+last_name: "Srinivasan"
+description: >
+  Advai Srinivasan is a Physics and Materials Science Engineering student at UC Irvine
+  researching semiconductor nanocrystals and thin films, and a Science Olympiad and
+  Science Bowl question writer.
+
+# Where the site lives. For a GitHub user site (username.github.io) leave baseurl
+# empty; for a project site (username.github.io/repo) set baseurl to "/repo".
+# Custom domain (if you buy one later): put it in url and set it under Settings > Pages.
+url: "https://advsrinivasan.github.io"
+baseurl: ""
+
+profile_image: prof_pic.jpg   # in assets/img/; cropped to a circle
+
+# What search engines read about you (used in the hidden "Person" data in every page)
+seo:
+  job_title: "Undergraduate researcher"
+  affiliation: "University of California, Irvine"
+  affiliation_url: "https://uci.edu/"
+  knows_about: ["Materials science", "Semiconductor nanocrystals", "Thin films", "Physics", "Science Olympiad", "Earth science"]
+  google_site_verification: ""   # paste the code from Google Search Console's "HTML tag" option
+
+# Navbar, in order
+nav:
+  - title: home
+    url: /
+  - title: scioly
+    url: /scioly/
+  - title: misc
+    url: /misc/
+
+# Background particles that drift and flow away from the cursor (true/false).
+# Tweak density, speed and push strength at the top of assets/js/particles.js.
+particles: true
+
+# Thoughts (blog posts) live at /thoughts/<post-name>/
+permalink: /thoughts/:title/
+
+# -----------------------------------------------------------------------------
+#  Build settings
+# -----------------------------------------------------------------------------
+
+include:
+  - _pages
+
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  entity_output: as_char
+  smart_quotes: lsquo,rsquo,ldquo,rdquo
+  parse_block_html: false
+
+sass:
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+  - vendor
+  - .bundle
+  - .jekyll-cache
+  - node_modules

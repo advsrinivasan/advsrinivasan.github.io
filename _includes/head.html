@@ -1,0 +1,63 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign full_name = site.first_name -%}
+  {%- if site.last_name != "" -%}{%- assign full_name = site.first_name | append: " " | append: site.last_name -%}{%- endif %}
+  <title>{% if page.permalink != "/" and page.title %}{{ page.title | escape }} | {% endif %}{{ full_name | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | strip | escape }}">
+  <meta name="author" content="{{ full_name | escape }}">
+  <meta name="color-scheme" content="light dark">
+  {%- assign desc = page.description | default: site.description | strip | escape %}
+  {%- assign abs_url = page.url | absolute_url %}
+  {%- assign photo_url = site.profile_image | prepend: '/assets/img/' | absolute_url %}
+  <link rel="canonical" href="{{ abs_url }}">
+  {%- if site.seo.google_site_verification != "" %}
+  <meta name="google-site-verification" content="{{ site.seo.google_site_verification }}">
+  {%- endif %}
+  <!-- Link previews (iMessage, LinkedIn, Discord, etc.) -->
+  <meta property="og:type" content="{% if page.permalink == '/' %}profile{% else %}website{% endif %}">
+  <meta property="og:site_name" content="{{ full_name | escape }}">
+  <meta property="og:title" content="{% if page.permalink != '/' and page.title %}{{ page.title | escape }} | {% endif %}{{ full_name | escape }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ abs_url }}">
+  <meta property="og:image" content="{{ photo_url }}">
+  {%- if page.permalink == '/' %}
+  <meta property="profile:first_name" content="{{ site.first_name }}">
+  <meta property="profile:last_name" content="{{ site.last_name }}">
+  {%- endif %}
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{{ full_name | escape }}">
+  <meta name="twitter:description" content="{{ desc }}">
+  <meta name="twitter:image" content="{{ photo_url }}">
+  {%- if page.permalink == '/' %}
+  <!-- Tells Google this site is about a person (helps name searches and rich results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "url": {{ abs_url | jsonify }},
+    "mainEntity": {
+      "@type": "Person",
+      "name": {{ full_name | jsonify }},
+      "givenName": {{ site.first_name | jsonify }},
+      "familyName": {{ site.last_name | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "image": {{ photo_url | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "jobTitle": {{ site.seo.job_title | jsonify }},
+      "affiliation": { "@type": "CollegeOrUniversity", "name": {{ site.seo.affiliation | jsonify }}, "url": {{ site.seo.affiliation_url | jsonify }} },
+      "knowsAbout": {{ site.seo.knows_about | jsonify }},
+      "sameAs": [{% if site.data.socials.linkedin_username != "" %}"https://www.linkedin.com/in/{{ site.data.socials.linkedin_username }}"{% endif %}]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "name": {{ full_name | jsonify }}, "url": {{ '/' | absolute_url | jsonify }} }
+  </script>
+  {%- endif %}
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+</head>

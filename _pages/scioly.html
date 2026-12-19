@@ -1,0 +1,44 @@
+---
+layout: page
+title: scioly
+heading: Science Olympiad
+permalink: /scioly/
+---
+{%- assign s = site.data.socials -%}
+<div class="prose-block">
+  <p><a href="https://www.soinc.org/" rel="noreferrer noopener" target="_blank">Science Olympiad</a> is a team science competition for middle and high school students. I competed for three years in high school, mostly in earth science and chemistry events, and now I write and supervise those same events: Materials Science, Rocks &amp; Minerals, Geologic Mapping, Dynamic Planet, Astronomy and Remote Sensing. Earth science isn't my career, but learning it gave me a love of systems, packed to the brim with little puzzles that are fun to understand and click together. It just so happens that the world's problems are systems in disguise too, so I write in the hope of catching some kid and getting them to fall in love with the same systems that set me on the track I'm on now.</p>
+
+  <p>Here are most of the exams that I have written, edited or supervised. Feel free to <a href="{{ '/#contact' | relative_url }}" data-e="{{ s.email | split: '' | reverse | join: '' }}">email me</a> with any questions about my tests, help with events, etc.</p>
+</div>
+
+<div class="exam-table-wrap">
+  <div class="exam-search">
+    <label for="exam-search">Search:</label>
+    <input type="search" id="exam-search" autocomplete="off">
+  </div>
+  <div class="scroll">
+    <table class="exam-table" id="exam-table">
+      <thead>
+        <tr>
+          <th scope="col" data-type="number"><button type="button">Season</button></th>
+          <th scope="col" data-type="date"><button type="button">Date</button></th>
+          <th scope="col"><button type="button">Competition</button></th>
+          <th scope="col"><button type="button">Event</button></th>
+          <th scope="col"><button type="button">Link</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for e in site.data.scioly.exams %}
+        <tr>
+          <td>{% if e.season and e.season != "" %}{{ e.season }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>{% if e.date and e.date != "" %}{{ e.date }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>{{ e.competition }}</td>
+          <td>{% if e.event and e.event != "" %}{{ e.event }}{% else %}<span class="muted">—</span>{% endif %}</td>
+          <td>{% if e.link and e.link != "" %}<a href="{{ e.link }}" rel="noreferrer noopener" target="_blank">Exam Folder</a>{% elsif e.status and e.status != "" %}{{ e.status }}{% else %}<span class="muted">—</span>{% endif %}</td>
+        </tr>
+        {%- endfor %}
+        <tr class="no-results" hidden><td colspan="5">No matching exams</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

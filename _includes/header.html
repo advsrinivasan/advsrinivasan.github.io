@@ -1,0 +1,24 @@
+{%- comment -%} Navbar in the style of Chris Ge's site (al-folio): name on the left except on
+the home page, lowercase links on the right, current page in the accent colour. {%- endcomment -%}
+<header>
+  <nav id="navbar" class="navbar" aria-label="Main">
+    <div class="navbar-inner">
+            <a class="navbar-brand" href="{{ '/' | relative_url }}"><span class="first">{{ site.first_name }}</span>{% if site.last_name != "" %} {{ site.last_name }}{% endif %}</a>
+      <button class="navbar-toggler collapsed" type="button" aria-controls="navbar-links" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="icon-bar top-bar"></span>
+        <span class="icon-bar middle-bar"></span>
+        <span class="icon-bar bottom-bar"></span>
+      </button>
+      <ul class="navbar-nav" id="navbar-links">
+        {%- for item in site.nav %}
+        {%- assign current = false %}
+        {%- if page.url == item.url %}{% assign current = true %}{% endif %}
+        {%- if item.url == "/" and page.layout == "post" %}{% assign current = true %}{% endif %}
+        <li class="nav-item{% if current %} active{% endif %}">
+          <a class="nav-link" href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </nav>
+</header>

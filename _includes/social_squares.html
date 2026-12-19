@@ -1,0 +1,6 @@
+{%- assign s = site.data.socials -%}
+{%- if s.linkedin_username and s.linkedin_username != "" %}
+<div class="socials">
+  <a class="social-square" href="https://www.linkedin.com/in/{{ s.linkedin_username }}" aria-label="Link to my LinkedIn" rel="noreferrer noopener" target="_blank">{% include icons/linkedin.svg %}</a>
+</div>
+{%- endif %}
